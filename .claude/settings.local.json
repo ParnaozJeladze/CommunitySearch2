@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install *)",
+      "Bash(uvicorn main:app *)",
+      "Bash(python *)",
+      "Bash(curl -s \"http://localhost:8000/api/search/web?q=python\")",
+      "Bash(curl -s \"http://localhost:8000/api/search/reddit?q=python\")",
+      "Bash(curl -s \"https://www.reddit.com/search.json?q=python&sort=relevance&limit=5\" -H \"User-Agent: CommunitySearch/1.0\")",
+      "Bash(curl -s \"http://localhost:8000/\")",
+      "Bash(curl -s \"http://localhost:8000/api/search/reddit?q=python%20tutorial\")",
+      "Bash(curl -s \"http://localhost:8000/api/search/web?q=python%20tutorial\")",
+      "Bash(curl -s \"https://html.duckduckgo.com/html/?q=python+tutorial\" -H \"User-Agent: Mozilla/5.0\")",
+      "Bash(curl -s \"http://localhost:8000/api/search/web?q=python+tutorial\")",
+      "Bash(curl *)",
+      "WebSearch",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git add *)"
+    ]
+  }
+}

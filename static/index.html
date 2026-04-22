@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommunitySearch</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="browser-chrome">
+        <!-- Browser header -->
+        <div class="browser-header">
+            <!-- Address bar / Search bar -->
+            <div class="address-bar">
+                <div class="lock-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0110 0v4"/>
+                    </svg>
+                </div>
+                <form id="search-form" class="address-form">
+                    <input
+                        type="text"
+                        id="search-input"
+                        class="address-input"
+                        placeholder="Search the community..."
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" class="search-submit">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="M21 21l-4.35-4.35"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Source toggles -->
+        <div class="source-toggles">
+            <div class="toggle-group">
+                <label class="source-toggle">
+                    <input type="checkbox" data-source="web" checked>
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">
+                        <span class="source-badge" data-source="web">Web</span>
+                    </span>
+                </label>
+                <label class="source-toggle">
+                    <input type="checkbox" data-source="reddit" checked>
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">
+                        <span class="source-badge" data-source="reddit">Reddit</span>
+                    </span>
+                </label>
+                <label class="source-toggle">
+                    <input type="checkbox" data-source="hackernews" checked>
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">
+                        <span class="source-badge" data-source="hackernews">Hacker News</span>
+                    </span>
+                </label>
+                <label class="source-toggle">
+                    <input type="checkbox" data-source="stackoverflow" checked>
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">
+                        <span class="source-badge" data-source="stackoverflow">Stack Overflow</span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main content area -->
+    <div class="content-with-panel">
+        <div class="browser-content">
+            <!-- Logo section -->
+        <div class="logo-section" id="logo-section">
+            <div class="logo-icon">
+                <svg viewBox="0 0 100 100" width="80" height="80">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#7c3aed"/>
+                            <stop offset="100%" style="stop-color:#06b6d4"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logoGradient)" stroke-width="3"/>
+                    <circle cx="50" cy="50" r="35" fill="none" stroke="url(#logoGradient)" stroke-width="2" opacity="0.5"/>
+                    <path d="M30 50 L45 50 L50 40 L55 50 L70 50" fill="none" stroke="url(#logoGradient)" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="50" cy="50" r="8" fill="url(#logoGradient)"/>
+                </svg>
+            </div>
+            <h1 class="logo-title">CommunitySearch</h1>
+            <p class="logo-tagline">Private search across communities</p>
+        </div>
+
+        <!-- Tab switcher -->
+        <div class="tab-switcher" id="tab-switcher">
+            <button class="tab-btn active" data-tab="search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                Search
+            </button>
+        </div>
+
+            <!-- Image strip container -->
+            <div id="image-strip-container" class="image-strip-container hidden"></div>
+
+            <!-- Search results container -->
+            <div id="search-results-container" class="results-container active">
+                <div id="results-list" class="results-list"></div>
+            </div>
+        </div>
+
+        <!-- Knowledge panel (right side) -->
+        <aside id="knowledge-panel" class="knowledge-panel hidden"></aside>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
